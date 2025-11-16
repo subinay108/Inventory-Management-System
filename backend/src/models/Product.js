@@ -27,6 +27,10 @@ const productSchema = new mongoose.Schema(
     description: {
       type: String,
     },
+    image: {
+      type: String,
+      required: [true, "Product image is required"],
+    },
   },
   { timestamps: true }
 );

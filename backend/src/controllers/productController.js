@@ -4,8 +4,16 @@ import Product from "../models/Product.js";
 // @route  GET /api/products
 export const getProducts = async (req, res) => {
   try {
-    const products = await Product.find();
-    res.status(200).json(products);
+    const pageSize = Number(req.query.limit) || 10;
+    const page = Number(req.query.page) || 1;
+
+    const count = await Product.countDocuments();
+    const products = await Product.find()
+      .sort({ createdAt: -1 }) // Sort by recently added
+      .limit(pageSize)
+      .skip(pageSize * (page - 1));
+
+    res.status(200).json({ products, page, pages: Math.ceil(count / pageSize), total: count });
   } catch (error) {
     res.status(500).json({ message: "Failed to fetch products", error: error.message });
   }
@@ -15,9 +23,10 @@ export const getProducts = async (req, res) => {
 // @route  POST /api/products
 export const createProduct = async (req, res) => {
   try {
-    const { name, category, price, stock, supplier, description } = req.body;
+    const { name, category, price, stock, supplier, description, image } = req.body;
 
-    if (!name || !category || price == null || stock == null) {
+    if (!name || !category || price == null || stock == null || !image) {
+      console.log(name, category, price, stock, image);
       return res.status(400).json({ message: "All required fields must be filled" });
     }
 
@@ -28,6 +37,7 @@ export const createProduct = async (req, res) => {
       stock,
       supplier,
       description,
+      image,
     });
 
     const savedProduct = await product.save();

@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Bell, Menu, Search, User } from "lucide-react";
+import { Bell, Menu, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,9 +9,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAuth } from "@/context/AuthContext";
 
-function Navbar() {
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+interface NavbarProps {
+  toggleSidebar: () => void;
+}
+
+function Navbar({ toggleSidebar }: NavbarProps) {
+  const {logout} = useAuth();
 
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between border-b bg-white px-4 py-3 shadow-sm">
@@ -22,25 +26,13 @@ function Navbar() {
           variant="ghost"
           size="icon"
           className="lg:hidden"
-          onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+          onClick={toggleSidebar}
         >
           <Menu className="h-5 w-5" />
         </Button>
         <h1 className="text-xl font-semibold tracking-tight text-gray-800">
           Inventory Manager
         </h1>
-      </div>
-
-      {/* Center: Search */}
-      <div className="hidden md:flex flex-1 justify-center px-6">
-        <div className="relative w-full max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4" />
-          <Input
-            type="text"
-            placeholder="Search products, orders..."
-            className="pl-9 pr-4 py-2 rounded-lg border-gray-200 focus-visible:ring-1 focus-visible:ring-blue-500"
-          />
-        </div>
       </div>
 
       {/* Right: Icons + Profile */}
@@ -62,7 +54,7 @@ function Navbar() {
             <DropdownMenuSeparator />
             <DropdownMenuItem>Profile</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+            <DropdownMenuItem onClick={logout}>Logout</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

@@ -1,6 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { ArrowUpRight, Package, ShoppingCart, Users } from "lucide-react"
+import { ArrowUpRight, Package, Users } from "lucide-react"
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from "recharts"
 
 const data = [
